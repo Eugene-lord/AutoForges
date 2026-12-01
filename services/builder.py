@@ -5,26 +5,9 @@ from models import (Model, Engine, Transmission, Differential, Suspension,
                     SwapProject, Compatibility, ShopLink)
 from extensions import db
 import json
+from services.component_registry import COMPONENT_MODELS
 
 BUILDER_SESSION_KEY = 'builder_selections'
-
-COMPONENT_MODELS = {
-    'engine': Engine,
-    'transmission': Transmission,
-    'differential': Differential,
-    'suspension': Suspension,
-    'brakes': Brake,
-    'cooling': Cooling,
-    'electronics': Electronics,
-    'ecu': ECU,
-    'turbo': Turbo,
-    'intercooler': Intercooler,
-    'exhaust': Exhaust,
-    # новые типы для электро/гибридов
-    'electric_motor': ElectricMotor,
-    'battery': Battery,
-    'inverter': Inverter,
-}
 
 def init_builder():
     if BUILDER_SESSION_KEY not in session:

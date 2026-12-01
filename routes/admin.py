@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from models import KnowledgeItem, Swap
 import json
 from extensions import db
+from services.component_registry import COMPONENT_MODELS
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -150,7 +151,7 @@ def new_engine():
             model_id=request.form.get('model_id', type=int) or None,
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -177,7 +178,7 @@ def edit_engine(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -214,7 +215,7 @@ def new_transmission():
             gears=request.form.get('gears', type=int),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -235,7 +236,7 @@ def edit_transmission(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -272,7 +273,7 @@ def new_differential():
             ratio=request.form.get('ratio', type=float),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -293,7 +294,7 @@ def edit_differential(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -329,7 +330,7 @@ def new_suspension():
             type=request.form.get('type', ''),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -349,7 +350,7 @@ def edit_suspension(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -386,7 +387,7 @@ def new_brake():
             size=request.form.get('size', ''),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -407,7 +408,7 @@ def edit_brake(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -443,7 +444,7 @@ def new_cooling():
             type=request.form.get('type', ''),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -463,7 +464,7 @@ def edit_cooling(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -499,7 +500,7 @@ def new_electronics():
             description=request.form.get('description', ''),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -519,7 +520,7 @@ def edit_electronics(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -555,7 +556,7 @@ def new_ecu():
             type=request.form.get('type', ''),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -575,7 +576,7 @@ def edit_ecu(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -611,7 +612,7 @@ def new_turbo():
             pressure=request.form.get('pressure', ''),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -631,7 +632,7 @@ def edit_turbo(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -667,7 +668,7 @@ def new_intercooler():
             type=request.form.get('type', ''),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -687,7 +688,7 @@ def edit_intercooler(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -723,7 +724,7 @@ def new_exhaust():
             material=request.form.get('material', ''),
             source=source,
             verified_by=current_user.id if is_verified else None,
-            verified_at=datetime.now(timezone.utc)() if is_verified else None
+            verified_at=datetime.now(timezone.utc) if is_verified else None
         )
         db.session.add(item)
         db.session.commit()
@@ -743,7 +744,7 @@ def edit_exhaust(id):
         item.source = source
         if is_verified:
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
@@ -1113,7 +1114,7 @@ def set_knowledge_status(id):
         item.status = new_status
         if new_status == 'VERIFIED':
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         db.session.commit()
         flash('Статус обновлён.', 'success')
     return redirect(url_for('admin.list_knowledge_items'))
@@ -1131,10 +1132,8 @@ def delete_knowledge_item(id):
 @admin_bp.route('/swaps')
 @admin_required
 def list_swaps():
-    from services.builder import COMPONENT_MODELS
     swaps = Swap.query.order_by(Swap.created_at.desc()).all()
 
-    # Собираем названия компонентов
     enriched = []
     for s in swaps:
         src_model = COMPONENT_MODELS.get(s.source_component_type)
@@ -1142,13 +1141,13 @@ def list_swaps():
         src_name = '?'
         tgt_name = '?'
         if src_model:
-           obj = db.session.get(src_model, s.source_component_id)
-           if obj:
-               src_name = obj.name
+            obj = db.session.get(src_model, s.source_component_id)
+            if obj:
+                src_name = obj.name
         if tgt_model:
-           obj = db.session.get(tgt_model, s.target_component_id)
-           if obj:
-               tgt_name = obj.name
+            obj = db.session.get(tgt_model, s.target_component_id)
+            if obj:
+                tgt_name = obj.name
         enriched.append({'swap': s, 'src_name': src_name, 'tgt_name': tgt_name})
 
     return render_template('admin/list_swaps.html', swaps=swaps, enriched=enriched)
@@ -1162,7 +1161,7 @@ def set_swap_status(id):
         swap.status = new_status
         if new_status == 'VERIFIED':
             swap.verified_by = current_user.id
-            swap.verified_at = datetime.now(timezone.utc)()
+            swap.verified_at = datetime.now(timezone.utc)
         db.session.commit()
         flash('Статус свапа обновлён.', 'success')
     return redirect(url_for('admin.list_swaps'))
@@ -1182,7 +1181,6 @@ def delete_swap(id):
 def list_connections():
     from models import Connection, Model, Brand
     items = Connection.query.order_by(Connection.vehicle_model_id, Connection.connection_type).all()
-    # Обогащаем названиями моделей
     enriched = []
     for c in items:
         m = db.session.get(Model, c.vehicle_model_id)
@@ -1192,7 +1190,6 @@ def list_connections():
             'vehicle_name': f"{b.name} {m.name} {m.generation}" if (b and m) else f"model_id={c.vehicle_model_id}"
         })
     return render_template('admin/list_connections.html', enriched=enriched)
-
 
 @admin_bp.route('/connections/new', methods=['GET', 'POST'])
 @admin_required
@@ -1212,9 +1209,9 @@ def new_connection():
             notes=request.form.get('notes', ''),
             source='manual',
             verified_by=current_user.id,
-            verified_at=datetime.now(timezone.utc)(),
-            created_at=datetime.now(timezone.utc)(),
-            updated_at=datetime.now(timezone.utc)()
+            verified_at=datetime.now(timezone.utc),
+            created_at=datetime.now(timezone.utc),
+            updated_at=datetime.now(timezone.utc)
         )
         db.session.add(item)
         db.session.commit()
@@ -1222,7 +1219,6 @@ def new_connection():
         return redirect(url_for('admin.list_connections'))
 
     return render_template('admin/edit_connection.html', item=None, models_list=models_list)
-
 
 @admin_bp.route('/connections/<int:id>/edit', methods=['GET', 'POST'])
 @admin_required
@@ -1240,13 +1236,12 @@ def edit_connection(id):
         item.description = request.form.get('description', '')
         item.pinout_json = request.form.get('pinout_json', '')
         item.notes = request.form.get('notes', '')
-        item.updated_at = datetime.now(timezone.utc)()
+        item.updated_at = datetime.now(timezone.utc)
         db.session.commit()
         flash('Связь обновлена', 'success')
         return redirect(url_for('admin.list_connections'))
 
     return render_template('admin/edit_connection.html', item=item, models_list=models_list)
-
 
 @admin_bp.route('/connections/<int:id>/delete', methods=['POST'])
 @admin_required
@@ -1261,9 +1256,7 @@ def delete_connection(id):
 @admin_bp.route('/swaps/new', methods=['GET', 'POST'])
 @admin_required
 def new_swap():
-    from services.builder import COMPONENT_MODELS
     import json
-
     component_types = list(COMPONENT_MODELS.keys())
 
     if request.method == 'POST':
@@ -1300,9 +1293,9 @@ def new_swap():
             confidence=0.8,
             risk_level=request.form.get('risk_level', 'MEDIUM'),
             verified_by=current_user.id if request.form.get('status') == 'VERIFIED' else None,
-            verified_at=datetime.now(timezone.utc)() if request.form.get('status') == 'VERIFIED' else None,
-            created_at=datetime.now(timezone.utc)(),
-            updated_at=datetime.now(timezone.utc)()
+            verified_at=datetime.now(timezone.utc) if request.form.get('status') == 'VERIFIED' else None,
+            created_at=datetime.now(timezone.utc),
+            updated_at=datetime.now(timezone.utc)
         )
         db.session.add(item)
         db.session.commit()
@@ -1319,13 +1312,10 @@ def new_swap():
                            mods_str='',
                            parts_str='')
 
-
 @admin_bp.route('/swaps/<int:id>/edit', methods=['GET', 'POST'])
 @admin_required
 def edit_swap(id):
-    from services.builder import COMPONENT_MODELS
     import json
-
     item = Swap.query.get_or_404(id)
     component_types = list(COMPONENT_MODELS.keys())
     models_list = Model.query.order_by(Model.name).all()
@@ -1356,16 +1346,15 @@ def edit_swap(id):
         item.risk_level = request.form.get('risk_level', 'MEDIUM')
         if item.status == 'VERIFIED':
             item.verified_by = current_user.id
-            item.verified_at = datetime.now(timezone.utc)()
+            item.verified_at = datetime.now(timezone.utc)
         else:
             item.verified_by = None
             item.verified_at = None
-        item.updated_at = datetime.now(timezone.utc)()
+        item.updated_at = datetime.now(timezone.utc)
         db.session.commit()
         flash('Свап обновлён', 'success')
         return redirect(url_for('admin.list_swaps'))
 
-    # Подготовка данных для формы (JSON → строки, списки компонентов)
     mods_str = ''
     parts_str = ''
     if item.required_modifications:
@@ -1379,7 +1368,6 @@ def edit_swap(id):
         except Exception:
             pass
 
-    # Списки компонентов для текущего типа
     model_class = COMPONENT_MODELS.get(item.source_component_type)
     pre_items = []
     if model_class:
@@ -1409,8 +1397,6 @@ def edit_swap(id):
 @admin_bp.route('/api/components/<component_type>')
 @admin_required
 def api_components_by_type(component_type):
-    """Возвращает JSON-список компонентов указанного типа для формы свапа."""
-    from services.builder import COMPONENT_MODELS
     from flask import jsonify
 
     model_class = COMPONENT_MODELS.get(component_type)
@@ -1420,7 +1406,6 @@ def api_components_by_type(component_type):
     items = model_class.query.order_by(model_class.id).all()
     result = []
     for item in items:
-        # Универсальное описание — берём name + специфичное поле
         label = item.name
         if component_type == 'engine':
             label += f" ({item.power_hp} л.с.)" if item.power_hp else ''
@@ -1452,14 +1437,12 @@ def approve_knowledge_item(id):
         flash('В данных нет названия бренда', 'danger')
         return redirect(url_for('admin.list_knowledge_items'))
 
-    # Создаём бренд, если его ещё нет
     brand = Brand.query.filter_by(name=brand_name).first()
     if not brand:
         brand = Brand(name=brand_name)
         db.session.add(brand)
         db.session.flush()
 
-    # Создаём модели
     for model_name in models:
         existing_model = Model.query.filter_by(brand_id=brand.id, name=model_name).first()
         if not existing_model:
@@ -1467,7 +1450,7 @@ def approve_knowledge_item(id):
 
     item.status = 'VERIFIED'
     item.verified_by = current_user.id
-    item.verified_at = datetime.now(timezone.utc)()
+    item.verified_at = datetime.now(timezone.utc)
     db.session.commit()
     flash('Бренд и модели созданы, знание подтверждено.', 'success')
     return redirect(url_for('admin.list_knowledge_items'))
@@ -1479,7 +1462,6 @@ def coverage_dashboard():
     from models import CatalogCoverage, Brand, Model
     from services.generation_service import calculate_model_coverage
 
-    # Все бренды + их модели
     brands = Brand.query.order_by(Brand.name).all()
     rows = []
     for b in brands:
@@ -1496,14 +1478,12 @@ def coverage_dashboard():
 
     return render_template('admin/coverage.html', rows=rows)
 
-
 @admin_bp.route('/jobs')
 @admin_required
 def jobs_list():
     from models import GenerationJob
     jobs = GenerationJob.query.order_by(GenerationJob.created_at.desc()).limit(100).all()
     return render_template('admin/jobs.html', jobs=jobs)
-
 
 @admin_bp.route('/jobs/new', methods=['POST'])
 @admin_required
@@ -1530,7 +1510,6 @@ def jobs_new():
     flash(f'Задача #{job_id} создана', 'success')
     return redirect(url_for('admin.jobs_list'))
 
-
 @admin_bp.route('/jobs/<int:id>')
 @admin_required
 def job_detail(id):
@@ -1538,14 +1517,12 @@ def job_detail(id):
     job = GenerationJob.query.get_or_404(id)
     return render_template('admin/job_detail.html', job=job)
 
-
 @admin_bp.route('/sources')
 @admin_required
 def sources_list():
     from models import Source
     sources = Source.query.order_by(Source.created_at.desc()).all()
     return render_template('admin/sources.html', sources=sources)
-
 
 @admin_bp.route('/sources/new', methods=['POST'])
 @admin_required

@@ -8,22 +8,9 @@ from models import (db, Brand, Model, Generation, Engine, Transmission,
                     ECU, Turbo, Intercooler, Exhaust, ComponentVariant,
                     Application, Source, SourceEvidence, CatalogCoverage)
 from datetime import datetime, timezone
+from services.component_registry import COMPONENT_MODELS
 
 # Маппинг component_type → модель SQLAlchemy
-COMPONENT_MODELS = {
-    'engine': Engine,
-    'transmission': Transmission,
-    'differential': Differential,
-    'suspension': Suspension,
-    'brakes': Brake,
-    'cooling': Cooling,
-    'electronics': Electronics,
-    'ecu': ECU,
-    'turbo': Turbo,
-    'intercooler': Intercooler,
-    'exhaust': Exhaust,
-}
-
 
 def _normalize(name: str) -> str:
     """Нормализация имени для поиска дубликатов."""
