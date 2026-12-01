@@ -66,9 +66,17 @@ def model_detail(model_id):
     for type_key, label, icon, cls in component_meta:
         if type_key not in grouped:
             continue
+
+        # Один запрос: все компоненты этого типа, у которых ID в списке
+        component_ids = [c.component_id for c in grouped[type_key]]
+        components_by_id = {}
+        if component_ids:
+            components = cls.query.filter(cls.id.in_(component_ids)).all()
+            components_by_id = {obj.id: obj for obj in components}
+
         items = []
         for c in grouped[type_key]:
-            obj = db.session.get(cls, c.component_id)
+            obj = components_by_id.get(c.component_id)
             if not obj:
                 continue
             items.append({
@@ -79,7 +87,6 @@ def model_detail(model_id):
                 'difficulty': c.difficulty,
                 'source': c.source,
             })
-        # ← ВАЖНО: if items и sections.append — ВНЕ цикла for c
         if items:
             sections.append({
                 'type': type_key,

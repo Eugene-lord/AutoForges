@@ -102,30 +102,57 @@ def get_summary():
     vehicle = selections.get('vehicle')
     if not vehicle:
         return None
+
+    # Собираем все пары (component_type, component_id) из сессии
+    pairs = []
+    for comp_type, comp_data in selections.items():
+        if comp_type == 'vehicle' or not isinstance(comp_data, dict):
+            continue
+        pairs.append((comp_type, comp_data['id']))
+
+    if not pairs:
+        return {
+            'total_cost': 0,
+            'max_difficulty': 0,
+            'components': []
+        }
+
+    # Один запрос: все совместимости для этой машины, у которых (type, id) в списке
+    # SQLAlchemy не поддерживает tuple IN напрямую, но можно через or_()
+    from sqlalchemy import or_, and_
+    conditions = [
+        and_(Compatibility.component_type == ct, Compatibility.component_id == cid)
+        for ct, cid in pairs
+    ]
+    compat_rows = Compatibility.query.filter(
+        Compatibility.vehicle_model_id == vehicle['id'],
+        or_(*conditions)
+    ).all()
+
+    # Индексируем по (type, id)
+    compat_by_key = {(c.component_type, c.component_id): c for c in compat_rows}
+
     total_cost = 0
     max_difficulty = 0
     components_list = []
     for comp_type, comp_data in selections.items():
         if comp_type == 'vehicle' or not isinstance(comp_data, dict):
             continue
-        compatibility = Compatibility.query.filter_by(
-            vehicle_model_id=vehicle['id'],
-            component_type=comp_type,
-            component_id=comp_data['id']
-        ).first()
-        if compatibility:
-            total_cost += compatibility.estimated_cost or 0
-            if compatibility.difficulty and compatibility.difficulty > max_difficulty:
-                max_difficulty = compatibility.difficulty
+        compat = compat_by_key.get((comp_type, comp_data['id']))
+        if compat:
+            total_cost += compat.estimated_cost or 0
+            if compat.difficulty and compat.difficulty > max_difficulty:
+                max_difficulty = compat.difficulty
             components_list.append({
                 'type': comp_type,
                 'name': comp_data['name'],
-                'cost': compatibility.estimated_cost or 0,
-                'difficulty': compatibility.difficulty or 0,
-                'status': compatibility.status,
-                'description': compatibility.description,
-                'compatibility_id': compatibility.id
+                'cost': compat.estimated_cost or 0,
+                'difficulty': compat.difficulty or 0,
+                'status': compat.status,
+                'description': compat.description,
+                'compatibility_id': compat.id
             })
+
     return {
         'total_cost': total_cost,
         'max_difficulty': max_difficulty,
